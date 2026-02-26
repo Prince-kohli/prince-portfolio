@@ -13,8 +13,8 @@ export const metadata = {
   description:
     "Full Stack MERN Developer specializing in scalable SaaS platforms, secure API architecture, and production-level web systems. React, Next.js, Node.js, MongoDB, AWS.",
   icons: {
-    icon: "/logo.svg",
-    apple: "/logo.svg",
+    icon: "/pk-logo-animated.svg",
+    apple: "/pk-logo-animated.svg",
   },
   keywords: [
     "Full Stack Developer",

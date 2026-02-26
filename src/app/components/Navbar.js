@@ -62,8 +62,8 @@ export default function Navbar() {
                 {/* Logo */}
                 <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                     style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
-                    <div style={{ width: '42px', height: '42px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <img src="/logo.svg" alt="PK Logo" style={{ width: '100%', height: '100%' }} />
+                    <div style={{ width: '48px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <img src="/pk-logo-animated.svg" alt="PK Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                     </div>
                 </button>
 

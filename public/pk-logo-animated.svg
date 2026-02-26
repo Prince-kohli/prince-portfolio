@@ -1,0 +1,131 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="120" height="120">
+  <defs>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#0066ff"/>
+    </linearGradient>
+    <linearGradient id="whiteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#aaddff"/>
+    </linearGradient>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#001833"/>
+      <stop offset="100%" stop-color="#050d1a"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="strongGlow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="hexClip">
+      <polygon points="60,8 104,32 104,88 60,112 16,88 16,32"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .ring-outer { animation: spin 8s linear infinite; transform-origin: 60px 60px; }
+    .ring-inner { animation: spin-rev 5s linear infinite; transform-origin: 60px 60px; }
+    .hex-border { animation: hex-pulse 3s ease-in-out infinite; }
+    .bracket { animation: bfade 2s ease-in-out infinite alternate; }
+    .letter-p { animation: glow-fl 4s ease-in-out infinite; }
+    .letter-k { animation: glow-fl 4s ease-in-out infinite 0.5s; }
+    .scan-line { animation: scan 3s linear infinite; }
+    .orb1 { animation: orbit 6s linear infinite; transform-origin: 60px 60px; }
+    .orb2 { animation: orbit 6s linear infinite 2s; transform-origin: 60px 60px; }
+    .orb3 { animation: orbit 6s linear infinite 4s; transform-origin: 60px 60px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin-rev { to { transform: rotate(-360deg); } }
+    @keyframes hex-pulse {
+      0%,100% { filter: url(#glow); opacity: 0.9; }
+      50% { filter: url(#strongGlow); opacity: 1; }
+    }
+    @keyframes bfade { from { opacity: 0.3; } to { opacity: 1; } }
+    @keyframes glow-fl {
+      0%,100% { filter: url(#glow); }
+      50% { filter: url(#strongGlow); }
+    }
+    @keyframes scan {
+      0% { transform: translateY(-40px); opacity: 0; }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(40px); opacity: 0; }
+    }
+    @keyframes orbit {
+      from { transform: rotate(0deg) translateX(48px) rotate(0deg); }
+      to { transform: rotate(360deg) translateX(48px) rotate(-360deg); }
+    }
+  </style>
+
+  <!-- BG -->
+  <circle cx="60" cy="60" r="58" fill="url(#bgGlow)"/>
+
+  <!-- Rotating rings -->
+  <g class="ring-outer">
+    <circle cx="60" cy="60" r="55" fill="none" stroke="#00e5ff" stroke-width="0.6" stroke-dasharray="4 8" opacity="0.5"/>
+  </g>
+  <g class="ring-inner">
+    <circle cx="60" cy="60" r="50" fill="none" stroke="#0066ff" stroke-width="0.5" stroke-dasharray="2 12" opacity="0.4"/>
+  </g>
+
+  <!-- Hex -->
+  <polygon class="hex-border"
+    points="60,14 100,36 100,84 60,106 20,84 20,36"
+    fill="rgba(0,20,50,0.92)"
+    stroke="url(#cyanGrad)"
+    stroke-width="1.5"
+    filter="url(#glow)"
+  />
+
+  <!-- Inner hex -->
+  <polygon points="60,22 93,40.5 93,79.5 60,98 27,79.5 27,40.5"
+    fill="none" stroke="#00e5ff" stroke-width="0.4" opacity="0.2"/>
+
+  <!-- Scan line -->
+  <g clip-path="url(#hexClip)">
+    <line class="scan-line" x1="16" y1="60" x2="104" y2="60"
+      stroke="#00e5ff" stroke-width="1.2" opacity="0.35"/>
+  </g>
+
+  <!-- Brackets -->
+  <g class="bracket" stroke="url(#cyanGrad)" stroke-width="1.5" fill="none">
+    <polyline points="22,38 22,29 31,29"/>
+  </g>
+  <g class="bracket" stroke="url(#cyanGrad)" stroke-width="1.5" fill="none" style="animation-delay:.5s">
+    <polyline points="98,38 98,29 89,29"/>
+  </g>
+  <g class="bracket" stroke="url(#cyanGrad)" stroke-width="1.5" fill="none" style="animation-delay:1s">
+    <polyline points="22,82 22,91 31,91"/>
+  </g>
+  <g class="bracket" stroke="url(#cyanGrad)" stroke-width="1.5" fill="none" style="animation-delay:1.5s">
+    <polyline points="98,82 98,91 89,91"/>
+  </g>
+
+  <!-- P -->
+  <text class="letter-p" x="20" y="78"
+    font-family="Georgia, serif" font-size="54" font-weight="bold"
+    fill="url(#cyanGrad)" filter="url(#strongGlow)">P</text>
+
+  <!-- K -->
+  <text class="letter-k" x="57" y="78"
+    font-family="Georgia, serif" font-size="54" font-weight="bold"
+    fill="url(#whiteGrad)" filter="url(#glow)">K</text>
+
+  <!-- Orbiting particles -->
+  <g class="orb1" opacity="0.9">
+    <circle cx="60" cy="12" r="2.5" fill="#00e5ff" filter="url(#glow)"/>
+  </g>
+  <g class="orb2" opacity="0.6">
+    <circle cx="60" cy="12" r="2" fill="#0088ff" filter="url(#glow)"/>
+  </g>
+  <g class="orb3" opacity="0.4">
+    <circle cx="60" cy="12" r="1.5" fill="#00e5ff"/>
+  </g>
+
+  <!-- Tagline -->
+  <text x="60" y="110" text-anchor="middle"
+    font-family="'Courier New', monospace" font-size="5"
+    fill="#00e5ff" letter-spacing="2" opacity="0.55">FULL STACK DEV</text>
+</svg>
