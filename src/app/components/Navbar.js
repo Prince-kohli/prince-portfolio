@@ -62,18 +62,9 @@ export default function Navbar() {
                 {/* Logo */}
                 <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                     style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
-                    <span style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '1.4rem', fontWeight: 700,
-                        background: 'var(--gradient-hero)',
-                        backgroundSize: '200% 200%',
-                        WebkitBackgroundClip: 'text',
-                        backgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                        animation: 'gradientShift 4s ease infinite',
-                    }}>
-                        &lt;PK /&gt;
-                    </span>
+                    <div style={{ width: '42px', height: '42px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <img src="/logo.svg" alt="PK Logo" style={{ width: '100%', height: '100%' }} />
+                    </div>
                 </button>
 
                 {/* Desktop nav links */}

@@ -8,9 +8,14 @@ const inter = Inter({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://prince-portfolio-eta-three.vercel.app"),
   title: "Prince Kohli | Full Stack MERN Developer",
   description:
     "Full Stack MERN Developer specializing in scalable SaaS platforms, secure API architecture, and production-level web systems. React, Next.js, Node.js, MongoDB, AWS.",
+  icons: {
+    icon: "/logo.svg",
+    apple: "/logo.svg",
+  },
   keywords: [
     "Full Stack Developer",
     "MERN Developer",
@@ -28,12 +33,22 @@ export const metadata = {
     description:
       "Building scalable SaaS platforms & secure web systems. 1+ year of production-level experience.",
     type: "website",
+    url: "https://prince-portfolio-eta-three.vercel.app",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Prince Kohli Portfolio Preview",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Prince kohli | Full Stack MERN Developer",
     description:
       "Building scalable SaaS platforms & secure web systems.",
+    images: ["/og-image.png"],
   },
 };
 
