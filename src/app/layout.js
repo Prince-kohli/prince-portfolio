@@ -29,14 +29,16 @@ export const metadata = {
   ],
   authors: [{ name: "Prince kohli" }],
   openGraph: {
-    title: "Prince kohli | Full Stack MERN Developer",
+    title: "Prince Kohli | Full Stack MERN Developer",
     description:
       "Building scalable SaaS platforms & secure web systems. 1+ year of production-level experience.",
+    url: "https://prince-portfolio-eta-three.vercel.app/",
+    siteName: "Prince Kohli Portfolio",
+    locale: "en_US",
     type: "website",
-    url: "https://prince-portfolio-eta-three.vercel.app",
     images: [
       {
-        url: "/og-image.png",
+        url: "https://prince-portfolio-eta-three.vercel.app/og-image.png",
         width: 1200,
         height: 630,
         alt: "Prince Kohli Portfolio Preview",
@@ -45,10 +47,10 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Prince kohli | Full Stack MERN Developer",
+    title: "Prince Kohli | Full Stack MERN Developer",
     description:
       "Building scalable SaaS platforms & secure web systems.",
-    images: ["/og-image.png"],
+    images: ["https://prince-portfolio-eta-three.vercel.app/og-image.png"],
   },
 };
 
