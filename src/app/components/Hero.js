@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 /* Floating orb decorations */
 function Orb({ size, top, left, color, delay }) {
@@ -33,7 +33,7 @@ function GridBg() {
     );
 }
 
-/* Floating particles — generated client-side only to prevent SSR hydration mismatch */
+/* Floating particles */
 function Particles() {
     const [particles, setParticles] = useState([]);
 
@@ -100,9 +100,10 @@ function useTypewriter(words, speed = 80, pause = 2200) {
 export default function Hero() {
     const typed = useTypewriter([
         'Full Stack MERN Developer',
-        'SaaS Platform Builder',
-        'API Architect',
-        'React & Next.js Expert',
+        'SaaS Platform Architect',
+        'Real-Time Systems Builder',
+        'Next.js & TypeScript Expert',
+        'Stripe & API Integration Specialist',
     ]);
 
     const [mounted, setMounted] = useState(false);
@@ -143,7 +144,6 @@ export default function Hero() {
                     border: '1px solid rgba(6,182,212,0.12)',
                     borderRadius: '50%',
                 }} />
-                {/* Orbiting dot */}
                 <div style={{
                     position: 'absolute', top: '50%', left: '50%',
                     width: 10, height: 10, borderRadius: '50%',
@@ -245,12 +245,20 @@ export default function Hero() {
                         </svg>
                         Explore Projects
                     </a>
-                    <a href="/Prince CV.pdf" download className="btn-outline" style={{ borderColor: 'rgba(6,182,212,0.5)', color: 'var(--neon-cyan)' }}>
+
+                    {/* 👇 Updated Resume Link 👇 */}
+                    <a
+                        href="/Prince_CV_Updated (1).pdf"
+                        download="Prince_Kohli_Resume.pdf"
+                        className="btn-outline"
+                        style={{ borderColor: 'rgba(6,182,212,0.5)', color: 'var(--neon-cyan)' }}
+                    >
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
                         </svg>
                         Download CV
                     </a>
+
                     <a href="#contact" className="btn-outline"
                         onClick={e => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }); }}>
                         Contact Me

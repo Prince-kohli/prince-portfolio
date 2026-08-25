@@ -3,45 +3,48 @@ import ScrollReveal from './ScrollReveal';
 
 const experiences = [
     {
-        role: 'Full Stack MERN Developer',
-        type: 'Independent / Freelance',
-        period: 'Jan 2024 – Present',
-        duration: '1+ Year',
+        role: 'Full Stack Developer',
+        type: 'SEO Quartz, Mohali (Phase 8B)',
+        period: 'March 2026 – Present',
+        duration: 'Present',
         description:
-            'Designed, developed, and deployed production-level web applications using the MERN stack, focusing on SaaS architecture, secure APIs, and cloud deployment.',
+            'Building production-grade SaaS platforms with real-time systems, third-party API integrations, and scalable backend architecture. Handling end-to-end feature ownership across multiple MERN-stack projects.',
         achievements: [
-            'Built 3+ SaaS platforms with subscription logic, tiered access, and billing integration.',
-            'Implemented role-based access control (RBAC) systems for multi-user workflows.',
-            'Developed secure REST APIs with JWT auth, input validation, and rate limiting.',
-            'Deployed applications on AWS EC2, Vercel, and Render with environment management.',
-            'Designed MongoDB schemas for complex relational-like data in NoSQL architecture.',
-            'Built admin dashboards for platform management, user control, and analytics.',
+            'Built SaaS platforms with role-based access, Stripe subscription automation & third-party integrations.',
+            'Developed real-time chat systems using Socket.io — group chat, DMs, typing indicators, read receipts.',
+            'Integrated Meta Ads, Google Ads, GMB, Facebook, Instagram, Shopify & Stripe APIs.',
+            'Implemented post scheduling & PDF report generation using BullMQ + Redis background jobs.',
+            'Built TypeScript backend with PostgreSQL + Prisma ORM for type-safe database operations.',
+            'Integrated OpenAI API for AI-powered SEO overview generation based on keywords & location.',
         ],
         color: '#6366f1',
     },
     {
-        role: 'Frontend Developer Intern',
-        type: 'Early Experience',
-        period: '2023',
-        duration: '~6 Months',
+        role: 'Full Stack Developer',
+        type: 'Univisionz, Mohali (Sector 74)',
+        period: 'July 2024 – March 2026',
+        duration: '1.8 Years',
         description:
-            'Gained foundational experience building responsive UIs with React.js, working with REST APIs, and collaborating on team-based development workflows.',
+            'Contributed to multiple MERN-stack projects (Internship + Full-time) — building SaaS applications with subscription systems, role-based admin panels, real estate platforms, and academic portals with cloud deployment.',
         achievements: [
-            'Developed reusable React components with props-driven architecture.',
-            'Integrated REST APIs for dynamic data rendering and state management.',
-            'Implemented responsive designs with CSS/Tailwind following mobile-first principles.',
-            'Used Git & GitHub for version control and team collaboration.',
+            'Developed SaaS applications with subscription systems & payment integration.',
+            'Built role-based admin panels (Author/Admin) with protected routes & permissions.',
+            'Deployed full-stack apps on AWS EC2 with S3 file storage & private server infrastructure.',
+            'Used Zustand for global state management across large-scale applications.',
+            'Implemented Cron-based scheduling for email reminders & automated workflows.',
+            'Delivered 3+ production projects including real estate & journal management systems.',
         ],
         color: '#06b6d4',
     },
 ];
 
 const skills_summary = [
-    { label: 'SaaS Development', pct: 90, color: '#6366f1' },
-    { label: 'REST API Design', pct: 92, color: '#3b82f6' },
-    { label: 'React / Next.js', pct: 88, color: '#06b6d4' },
-    { label: 'MongoDB / Node.js', pct: 85, color: '#8b5cf6' },
-    { label: 'Cloud Deployment', pct: 78, color: '#ec4899' },
+    { label: 'SaaS Development', pct: 92, color: '#6366f1' },
+    { label: 'REST API & TypeScript', pct: 90, color: '#3b82f6' },
+    { label: 'React / Next.js', pct: 90, color: '#06b6d4' },
+    { label: 'Real-Time (Socket.io + Redis)', pct: 88, color: '#8b5cf6' },
+    { label: 'MongoDB / PostgreSQL', pct: 87, color: '#ec4899' },
+    { label: 'AWS & Cloud Deployment', pct: 82, color: '#f59e0b' },
 ];
 
 function SkillBar({ label, pct, color, delay }) {
@@ -97,7 +100,7 @@ export default function Experience() {
                             }} />
 
                             {experiences.map((exp, i) => (
-                                <ScrollReveal key={exp.role} direction="left" delay={i * 180}>
+                                <ScrollReveal key={exp.role + exp.type} direction="left" delay={i * 180}>
                                     <div style={{ position: 'relative', marginBottom: 48, paddingLeft: 24 }}>
                                         {/* Timeline dot */}
                                         <div style={{
@@ -172,7 +175,7 @@ export default function Experience() {
                                     fontFamily: 'var(--font-display)',
                                 }}>Skill Proficiency</h3>
                                 <p style={{ fontSize: '0.83rem', color: 'var(--text-muted)', marginBottom: 28 }}>
-                                    Self-assessed levels based on project experience.
+                                    Self-assessed levels based on production experience.
                                 </p>
                                 {skills_summary.map((s, i) => (
                                     <SkillBar key={s.label} {...s} delay={i * 100} />
@@ -186,8 +189,8 @@ export default function Experience() {
                                 }}>
                                     <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.7 }}>
                                         Currently deepening expertise in <span style={{ color: 'var(--neon-cyan)' }}>microservices architecture</span>,{' '}
-                                        <span style={{ color: 'var(--neon-purple)' }}>advanced TypeScript patterns</span>, and{' '}
-                                        <span style={{ color: 'var(--neon-blue)' }}>AWS cloud services</span>.
+                                        <span style={{ color: 'var(--neon-purple)' }}>advanced Redis + BullMQ patterns</span>, and{' '}
+                                        <span style={{ color: 'var(--neon-blue)' }}>Docker & AWS ECS deployments</span>.
                                     </div>
                                 </div>
                             </div>

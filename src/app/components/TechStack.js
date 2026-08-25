@@ -11,7 +11,8 @@ const techCategories = [
             { name: 'Next.js', icon: '▲' },
             { name: 'TypeScript', icon: '𝙏𝙎' },
             { name: 'Tailwind CSS', icon: '🌊' },
-            { name: 'Redux', icon: '🔄' },
+            { name: 'Redux Toolkit', icon: '🔄' },
+            { name: 'Zustand', icon: '🐻' },
         ],
     },
     {
@@ -21,32 +22,35 @@ const techCategories = [
         techs: [
             { name: 'Node.js', icon: '🟢' },
             { name: 'Express.js', icon: '🚂' },
+            { name: 'Socket.io', icon: '🔴' },
             { name: 'REST APIs', icon: '🔌' },
             { name: 'JWT Auth', icon: '🔐' },
-            { name: 'WebSockets', icon: '🔁' },
+            { name: 'BullMQ', icon: '🐂' },
         ],
     },
     {
-        label: 'Database',
+        label: 'Database & Cache',
         color: '#06b6d4',
         icon: '🗄️',
         techs: [
             { name: 'MongoDB', icon: '🍃' },
-            { name: 'Mongoose', icon: '🔗' },
-            { name: 'SQL', icon: '📊' },
+            { name: 'PostgreSQL', icon: '🐘' },
+            { name: 'Prisma ORM', icon: '◮' },
+            { name: 'MSSQL', icon: '📊' },
             { name: 'Redis', icon: '⚡' },
         ],
     },
     {
-        label: 'DevOps & Cloud',
+        label: 'DevOps & Integrations',
         color: '#ec4899',
         icon: '☁️',
         techs: [
-            { name: 'AWS EC2', icon: '🏗️' },
+            { name: 'AWS (EC2, S3)', icon: '🏗️' },
             { name: 'Vercel', icon: '△' },
-            { name: 'Render', icon: '🎯' },
+            { name: 'Stripe', icon: '💳' },
+            { name: 'Shopify API', icon: '🛍️' },
+            { name: 'OpenAI API', icon: '🤖' },
             { name: 'Git & GitHub', icon: '🐙' },
-            { name: 'Docker', icon: '🐳' },
         ],
     },
 ];
@@ -96,7 +100,6 @@ function hexToRgb(hex) {
 export default function TechStack() {
     return (
         <section id="stack" style={{ position: 'relative', background: 'var(--bg-secondary)', overflow: 'hidden' }}>
-            {/* Top divider */}
             <div style={{
                 position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)',
                 width: '60%', height: 1,
@@ -133,7 +136,6 @@ export default function TechStack() {
                                     e.currentTarget.style.borderColor = 'rgba(99,102,241,0.2)';
                                     e.currentTarget.style.boxShadow = 'none';
                                 }}>
-                                {/* Category header */}
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
                                     <div style={{
                                         width: 40, height: 40, borderRadius: 10,
@@ -152,13 +154,11 @@ export default function TechStack() {
                                     </div>
                                 </div>
 
-                                {/* Accent line */}
                                 <div style={{
                                     height: 2, borderRadius: 1, marginBottom: 18,
                                     background: `linear-gradient(90deg, ${cat.color}, transparent)`, opacity: 0.6
                                 }} />
 
-                                {/* Tech items */}
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                                     {cat.techs.map((tech, ti) => (
                                         <TechCard key={tech.name} tech={tech} color={cat.color} delay={ci * 60 + ti * 40} />
