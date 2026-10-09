@@ -2,123 +2,142 @@
 import { useEffect, useRef, useState } from 'react';
 
 export default function CustomCursor() {
-    const dot = useRef(null);
-    const ring = useRef(null);
+    const canvasRef = useRef(null);
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
-        // Hide on touch devices
+        // Disable on touch devices
         if (window.matchMedia('(hover: none)').matches) return;
 
-        let raf;
-        let mx = 0, my = 0;
-        let rx = 0, ry = 0;
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+
+        const onResize = () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        };
+        window.addEventListener('resize', onResize);
+
+        // Snake ribbon trail points history
+        const points = [];
+        const maxPoints = 26; // Length of the fluid snake tail
+        let mouseX = -100;
+        let mouseY = -100;
+        let currentX = -100;
+        let currentY = -100;
+        let isHovered = false;
 
         const onMove = (e) => {
-            mx = e.clientX;
-            my = e.clientY;
-            setVisible(true);
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!visible) setVisible(true);
         };
 
         const onLeave = () => setVisible(false);
 
-        const animate = () => {
-            // Dot follows instantly
-            if (dot.current) {
-                dot.current.style.left = mx + 'px';
-                dot.current.style.top = my + 'px';
-            }
-            // Ring lags behind (lerp)
-            rx += (mx - rx) * 0.12;
-            ry += (my - ry) * 0.12;
-            if (ring.current) {
-                ring.current.style.left = rx + 'px';
-                ring.current.style.top = ry + 'px';
-            }
-            raf = requestAnimationFrame(animate);
-        };
-
-        // Hover effects on interactive elements
-        const onEnterInteractive = () => {
-            if (ring.current) {
-                ring.current.style.width = '56px';
-                ring.current.style.height = '56px';
-                ring.current.style.borderColor = 'var(--neon-cyan)';
-                ring.current.style.background = 'rgba(6,182,212,0.08)';
-            }
-            if (dot.current) {
-                dot.current.style.width = '6px';
-                dot.current.style.height = '6px';
-                dot.current.style.background = 'var(--neon-cyan)';
-            }
-        };
-
-        const onLeaveInteractive = () => {
-            if (ring.current) {
-                ring.current.style.width = '36px';
-                ring.current.style.height = '36px';
-                ring.current.style.borderColor = 'var(--neon-indigo)';
-                ring.current.style.background = 'transparent';
-            }
-            if (dot.current) {
-                dot.current.style.width = '8px';
-                dot.current.style.height = '8px';
-                dot.current.style.background = 'var(--neon-indigo)';
-            }
-        };
+        const onEnterInteractive = () => (isHovered = true);
+        const onLeaveInteractive = () => (isHovered = false);
 
         const addListeners = () => {
-            document.querySelectorAll('a,button,[role="button"]').forEach(el => {
+            document.querySelectorAll('a, button, input, textarea, [role="button"], .tilt-card').forEach((el) => {
                 el.addEventListener('mouseenter', onEnterInteractive);
                 el.addEventListener('mouseleave', onLeaveInteractive);
             });
         };
 
-        document.addEventListener('mousemove', onMove);
+        window.addEventListener('mousemove', onMove);
         document.addEventListener('mouseleave', onLeave);
-        raf = requestAnimationFrame(animate);
         addListeners();
 
-        // Re-attach for dynamically added elements
         const observer = new MutationObserver(addListeners);
         observer.observe(document.body, { childList: true, subtree: true });
 
+        let animationFrameId;
+
+        const render = () => {
+            ctx.clearRect(0, 0, width, height);
+
+            // Smooth interpolation towards mouse
+            currentX += (mouseX - currentX) * 0.35;
+            currentY += (mouseY - currentY) * 0.35;
+
+            // Push current position to trail
+            points.unshift({ x: currentX, y: currentY });
+            if (points.length > maxPoints) {
+                points.pop();
+            }
+
+            if (points.length > 2) {
+                // Draw smooth neon fluid snake ribbon
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                // Segmented gradient stroke from head to tail
+                for (let i = 0; i < points.length - 1; i++) {
+                    const p1 = points[i];
+                    const p2 = points[i + 1];
+
+                    const ratio = 1 - i / points.length; // 1 at head, 0 at tail
+                    const lineWidth = isHovered ? (ratio * 12 + 2) : (ratio * 7 + 1.5);
+
+                    ctx.beginPath();
+                    ctx.moveTo(p1.x, p1.y);
+                    ctx.lineTo(p2.x, p2.y);
+
+                    // Vibrant Electric Cyan to Royal Blue gradient matching website theme
+                    // Head: Electric Cyan (#00F0FF) -> Tail: Royal Blue (#0EA5E9)
+                    const r = Math.floor(0 + (1 - ratio) * 14);
+                    const g = Math.floor(240 * ratio + (1 - ratio) * 165);
+                    const b = 255;
+                    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${ratio * 0.95})`;
+                    ctx.lineWidth = lineWidth;
+                    ctx.shadowColor = '#00F0FF';
+                    ctx.shadowBlur = isHovered ? 20 : 10;
+                    ctx.stroke();
+                }
+
+                // Electric Cyan Glowing Head Core
+                const head = points[0];
+                ctx.beginPath();
+                ctx.arc(head.x, head.y, isHovered ? 5.5 : 3.5, 0, Math.PI * 2);
+                ctx.fillStyle = '#00F0FF';
+                ctx.shadowColor = '#00F0FF';
+                ctx.shadowBlur = 22;
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            animationFrameId = requestAnimationFrame(render);
+        };
+
+        render();
+
         return () => {
-            document.removeEventListener('mousemove', onMove);
+            window.removeEventListener('resize', onResize);
+            window.removeEventListener('mousemove', onMove);
             document.removeEventListener('mouseleave', onLeave);
-            cancelAnimationFrame(raf);
+            cancelAnimationFrame(animationFrameId);
             observer.disconnect();
         };
-    }, []);
+    }, [visible]);
 
     return (
-        <>
-            {/* Outer ring */}
-            <div ref={ring} style={{
+        <canvas
+            ref={canvasRef}
+            style={{
                 position: 'fixed',
-                width: 36, height: 36,
-                border: '1.5px solid var(--neon-indigo)',
-                borderRadius: '50%',
+                inset: 0,
                 pointerEvents: 'none',
-                zIndex: 9999,
-                transform: 'translate(-50%, -50%)',
-                transition: 'width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease',
-                visibility: visible ? 'visible' : 'hidden',
-                mixBlendMode: 'normal',
-            }} />
-            {/* Inner dot */}
-            <div ref={dot} style={{
-                position: 'fixed',
-                width: 8, height: 8,
-                background: 'var(--neon-indigo)',
-                borderRadius: '50%',
-                pointerEvents: 'none',
-                zIndex: 10000,
-                transform: 'translate(-50%, -50%)',
-                transition: 'width 0.15s ease, height 0.15s ease, background 0.15s ease',
-                visibility: visible ? 'visible' : 'hidden',
-                boxShadow: '0 0 10px var(--neon-indigo)',
-            }} />
-        </>
+                zIndex: 99999,
+                opacity: visible ? 1 : 0,
+                transition: 'opacity 0.25s ease',
+            }}
+        />
     );
 }

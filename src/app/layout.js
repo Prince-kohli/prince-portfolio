@@ -11,7 +11,7 @@ export const metadata = {
   metadataBase: new URL("https://prince-portfolio-eta-three.vercel.app"),
   title: "Prince Kohli | Full Stack MERN Developer",
   description:
-    "Full Stack MERN Developer with 1.5+ years of experience building scalable SaaS platforms, real-time systems, and secure APIs. Expert in React, Next.js, Node.js, TypeScript, MongoDB, PostgreSQL, Socket.io, Redis & AWS.",
+    "Full Stack MERN Developer with 2+ years of experience building scalable SaaS platforms, real-time systems, and secure APIs. Expert in React, Next.js, Node.js, TypeScript, MongoDB, PostgreSQL, Socket.io, Redis & AWS.",
   icons: {
     icon: "/pk-logo-animated.svg",
     apple: "/pk-logo-animated.svg",
@@ -40,7 +40,7 @@ export const metadata = {
   openGraph: {
     title: "Prince Kohli | Full Stack MERN Developer",
     description:
-      "Building production-grade SaaS platforms with real-time systems, Stripe integration & scalable backend architecture. 1.5+ years experience.",
+      "Building production-grade SaaS platforms with real-time systems, Stripe integration & scalable backend architecture. 2+ years experience.",
     url: "https://prince-portfolio-eta-three.vercel.app/",
     siteName: "Prince Kohli Portfolio",
     locale: "en_US",

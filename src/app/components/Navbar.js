@@ -2,11 +2,11 @@
 import { useState, useEffect } from 'react';
 
 const navLinks = [
-    { label: 'About', href: '#about' },
-    { label: 'Stack', href: '#stack' },
-    { label: 'Projects', href: '#projects' },
+    { label: 'About',      href: '#about' },
+    { label: 'Stack',      href: '#stack' },
+    { label: 'Projects',   href: '#projects' },
     { label: 'Experience', href: '#experience' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Contact',    href: '#contact' },
 ];
 
 export default function Navbar() {
@@ -48,11 +48,12 @@ export default function Navbar() {
             padding: '0 24px',
             transition: 'all 0.3s ease',
             background: scrolled
-                ? 'rgba(2, 8, 23, 0.85)'
+                ? 'rgba(0, 8, 20, 0.88)'
                 : 'transparent',
-            backdropFilter: scrolled ? 'blur(20px)' : 'none',
-            WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
-            borderBottom: scrolled ? '1px solid rgba(99,102,241,0.15)' : '1px solid transparent',
+            backdropFilter: scrolled ? 'blur(24px)' : 'none',
+            WebkitBackdropFilter: scrolled ? 'blur(24px)' : 'none',
+            borderBottom: scrolled ? '1px solid rgba(14,165,233,0.12)' : '1px solid transparent',
+            boxShadow: scrolled ? '0 0 40px rgba(14,165,233,0.04)' : 'none',
         }}>
             <div style={{
                 maxWidth: 1200, margin: '0 auto',
@@ -62,12 +63,13 @@ export default function Navbar() {
                 {/* Logo */}
                 <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                     style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
-                    <div style={{ width: '48px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <img src="/pk-logo-animated.svg" alt="PK Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                    <div style={{ width: '46px', height: '46px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <img src="/pk-logo-animated.svg" alt="PK Logo"
+                            style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                     </div>
                 </button>
 
-                {/* Desktop nav links */}
+                {/* Desktop nav */}
                 <ul style={{ display: 'flex', gap: 4, listStyle: 'none', alignItems: 'center' }}
                     className="desktop-nav">
                     {navLinks.map(({ label, href }) => {
@@ -79,42 +81,40 @@ export default function Navbar() {
                                     background: 'none', border: 'none', cursor: 'pointer',
                                     padding: '8px 16px',
                                     fontFamily: 'var(--font-sans)',
-                                    fontSize: '0.9rem', fontWeight: 500,
-                                    color: isActive ? 'var(--neon-cyan)' : 'var(--text-secondary)',
+                                    fontSize: '0.88rem', fontWeight: 500,
+                                    color: isActive ? 'var(--neon-sky)' : 'var(--text-secondary)',
                                     borderRadius: 8,
                                     transition: 'all 0.2s ease',
                                     position: 'relative',
-                                }} onMouseEnter={e => {
-                                    if (!isActive) e.currentTarget.style.color = 'var(--text-primary)';
-                                }} onMouseLeave={e => {
-                                    if (!isActive) e.currentTarget.style.color = 'var(--text-secondary)';
-                                }}>
+                                    letterSpacing: '0.01em',
+                                }}
+                                    onMouseEnter={e => { if (!isActive) e.currentTarget.style.color = 'var(--text-primary)'; }}
+                                    onMouseLeave={e => { if (!isActive) e.currentTarget.style.color = 'var(--text-secondary)'; }}>
                                     {label}
                                     {isActive && (
                                         <span style={{
                                             position: 'absolute', bottom: 2, left: '50%',
                                             transform: 'translateX(-50%)',
                                             width: 20, height: 2,
-                                            background: 'var(--neon-cyan)',
+                                            background: 'var(--neon-blue)',
                                             borderRadius: 2,
-                                            boxShadow: '0 0 8px var(--neon-cyan)',
+                                            boxShadow: '0 0 10px var(--neon-blue)',
                                         }} />
                                     )}
                                 </button>
                             </li>
                         );
                     })}
-                    {/* CTA */}
                     <li>
                         <button onClick={() => handleNav('#contact')}
                             className="btn-gradient"
-                            style={{ padding: '8px 22px', fontSize: '0.88rem' }}>
+                            style={{ padding: '8px 22px', fontSize: '0.86rem' }}>
                             Hire Me
                         </button>
                     </li>
                 </ul>
 
-                {/* Mobile hamburger */}
+                {/* Hamburger */}
                 <button onClick={() => setMenuOpen(!menuOpen)}
                     className="hamburger"
                     style={{
@@ -139,11 +139,13 @@ export default function Navbar() {
 
             {/* Mobile menu */}
             <div style={{
-                overflow: 'hidden', transition: 'max-height 0.4s ease, opacity 0.3s ease',
-                maxHeight: menuOpen ? '300px' : '0px',
+                overflow: 'hidden',
+                transition: 'max-height 0.4s ease, opacity 0.3s ease',
+                maxHeight: menuOpen ? '320px' : '0px',
                 opacity: menuOpen ? 1 : 0,
-                background: 'rgba(2, 8, 23, 0.97)',
-                borderTop: menuOpen ? '1px solid rgba(99,102,241,0.15)' : 'none',
+                background: 'rgba(0, 8, 20, 0.97)',
+                backdropFilter: 'blur(24px)',
+                borderTop: menuOpen ? '1px solid rgba(14,165,233,0.12)' : 'none',
             }}>
                 <ul style={{ listStyle: 'none', padding: '16px 0' }}>
                     {navLinks.map(({ label, href }) => (
@@ -151,23 +153,25 @@ export default function Navbar() {
                             <button onClick={() => handleNav(href)} style={{
                                 display: 'block', width: '100%', textAlign: 'left',
                                 background: 'none', border: 'none', cursor: 'pointer',
-                                padding: '12px 24px',
+                                padding: '13px 24px',
                                 color: 'var(--text-secondary)',
                                 fontFamily: 'var(--font-sans)', fontSize: '1rem',
-                            }}>
+                                transition: 'color 0.2s ease',
+                            }}
+                                onMouseEnter={e => { e.currentTarget.style.color = 'var(--neon-sky)'; }}
+                                onMouseLeave={e => { e.currentTarget.style.color = 'var(--text-secondary)'; }}>
                                 {label}
                             </button>
                         </li>
                     ))}
+                    <li style={{ padding: '8px 24px' }}>
+                        <button onClick={() => handleNav('#contact')} className="btn-gradient"
+                            style={{ width: '100%', justifyContent: 'center', padding: '11px' }}>
+                            Hire Me
+                        </button>
+                    </li>
                 </ul>
             </div>
-
-            <style>{`
-        @media (max-width: 768px) {
-          .desktop-nav { display: none !important; }
-          .hamburger   { display: flex !important; }
-        }
-      `}</style>
         </nav>
     );
 }
